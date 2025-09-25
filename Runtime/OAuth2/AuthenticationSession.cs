@@ -24,7 +24,7 @@ namespace Cdm.Authentication.OAuth2
         {
             return _client.ShouldRequestAuthorizationCode();
         }
-        
+
         public bool SupportsUserInfo()
         {
             return _client is IUserInfoProvider;
@@ -43,7 +43,7 @@ namespace Cdm.Authentication.OAuth2
         /// <exception cref="AuthorizationCodeRequestException"></exception>
         /// <exception cref="AccessTokenRequestException"></exception>
         /// <exception cref="AuthenticationException"></exception>
-        public async Task<AccessTokenResponse> AuthenticateAsync(CancellationToken cancellationToken = default)
+        public async Task<AccessTokenResponse> AuthenticateAsync(CancellationToken cancellationToken = default, IDictionary<string, string> additionalParameters = default)
         {
             using var timeoutCancellationTokenSource = new CancellationTokenSource(loginTimeout);
 
@@ -53,7 +53,7 @@ namespace Cdm.Authentication.OAuth2
                 Debug.Log("Making authorization request...");
 
                 var redirectUrl = _client.configuration.redirectUri;
-                var authorizationUrl = _client.GetAuthorizationUrl();
+                var authorizationUrl = _client.GetAuthorizationUrl(additionalParameters);
 
                 // 2. Get authorization code grant using login form in the browser.
                 Debug.Log("Getting authorization grant using browser login...");

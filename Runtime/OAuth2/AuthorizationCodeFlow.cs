@@ -86,12 +86,17 @@ namespace Cdm.Authentication.OAuth2
         /// Gets an authorization code request URI with the specified <see cref="configuration"/>.
         /// </summary>
         /// <returns>The authorization code request URI.</returns>
-        public string GetAuthorizationUrl()
+        public string GetAuthorizationUrl(IDictionary<string, string> additionalParameters = default)
         {
             // Generate new state.
             state = Guid.NewGuid().ToString("D");
 
             var parameters = GetAuthorizationUrlParameters();
+            if (additionalParameters != null)
+            {
+                foreach (var kv in additionalParameters)
+                    parameters.Add(kv);
+            }
 
             return UrlBuilder.New(authorizationUrl).SetQueryParameters(parameters).ToString();
         }
