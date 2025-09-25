@@ -95,7 +95,7 @@ namespace Cdm.Authentication.OAuth2
             if (additionalParameters != null)
             {
                 foreach (var kv in additionalParameters)
-                    parameters.Add(kv);
+                    parameters.Add(kv.Key, kv.Value);
             }
 
             return UrlBuilder.New(authorizationUrl).SetQueryParameters(parameters).ToString();

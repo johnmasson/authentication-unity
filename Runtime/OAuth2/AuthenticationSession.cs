@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Cdm.Authentication.Browser;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace Cdm.Authentication.OAuth2
 {
