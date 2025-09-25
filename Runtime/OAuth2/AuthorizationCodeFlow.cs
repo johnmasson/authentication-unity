@@ -221,8 +221,8 @@ namespace Cdm.Authentication.OAuth2
             });
 
             Debug.Assert(parameters != null);
-            
-            var tokenResponse = 
+
+            var tokenResponse =
                 await GetAccessTokenInternalAsync(new FormUrlEncodedContent(parameters), cancellationToken);
             if (!tokenResponse.HasRefreshToken())
             {
@@ -243,7 +243,10 @@ namespace Cdm.Authentication.OAuth2
 
             var tokenRequest = new HttpRequestMessage(HttpMethod.Post, accessTokenUrl);
             tokenRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            tokenRequest.Headers.Authorization = new AuthenticationHeaderValue("Basic", base64AuthString);
+            if (!String.IsNullOrEmpty(configuration.clientSecret))
+            {
+                tokenRequest.Headers.Authorization = new AuthenticationHeaderValue("Basic", base64AuthString);
+            }
             tokenRequest.Content = content;
 
 #if UNITY_EDITOR
